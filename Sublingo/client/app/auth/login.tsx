@@ -3,7 +3,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
   StyleSheet, Text, View, TextInput,
   TouchableOpacity, ActivityIndicator,
-  KeyboardAvoidingView,
   Animated,
   Keyboard
 } from 'react-native'
