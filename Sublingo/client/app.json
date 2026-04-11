@@ -10,15 +10,17 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0F172A"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.matvey1.sublingo"
     },
     "android": {
+      "package": "com.matvey1.sublingo",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0F172A"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -29,7 +31,7 @@
     "plugins": [
       "expo-router"
     ],
-    "scheme": "your-app-scheme",
+    "scheme": "sublingo",
     "extra": {
       "router": {},
       "eas": {
