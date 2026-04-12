@@ -8,6 +8,6 @@ router.post('/', auth, createCard)
 router.get('/', auth, getCards)
 router.patch('/:id/status', auth, updateCardStatus)
 router.delete('/:id', auth, deleteCard)
-router.post('/generate', auth, generateExamples)
+router.post('/generate', generateExamples)
 
 export default router

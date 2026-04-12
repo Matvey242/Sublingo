@@ -2,7 +2,7 @@ import { spawn } from 'child_process'
 
 export const generateSentence = (word: string): Promise<string> => {
   return new Promise((resolve, reject) => {
-    const py = spawn('python3', ['-u', 'src/ml/generate.py', word])
+    const py = spawn('python', ['-u', 'src/ml/generate.py', word])
 
     let data = ''
     let error = ''
