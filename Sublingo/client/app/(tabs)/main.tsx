@@ -9,6 +9,7 @@ import { useAppDispatch } from '../../store/hooks/hook'
 import { createCard } from '../../store/reducers/deck/deckSlice'
 import { useLocalSearchParams } from 'expo-router'
 import CustomAlert from '../../components/customAlert'
+import { api } from '../../store/api/api'
 
 
 async function translateWord(word: string): Promise<string> {
@@ -62,6 +63,10 @@ export default function Main() {
   }
 
   useEffect(() => {
+    fetch(SERVER_URL).catch(() => { })
+  }, [])
+
+  useEffect(() => {
     const checkAuth = async () => {
       const token = await AsyncStorage.getItem('accessToken')
       if (!token) router.replace('/auth/login')
@@ -89,16 +94,20 @@ export default function Main() {
     try {
       setLoading(true)
       setSentences([])
-      setShowRu(false)
-      setTranslated([])
-      const token = await AsyncStorage.getItem('accessToken')
-      const response = await axios.post(
-        `${SERVER_URL}/cards/generate`,
-        { word: wordC.trim().toLowerCase() },
-        { headers: { Authorization: `Bearer ${token}` } }
-      )
+      let response
+      try {
+        response = await api.post('/cards/generate', {
+          word: wordC.trim().toLowerCase()
+        })
+      } catch (err) {
+        await new Promise(r => setTimeout(r, 3000))
+        response = await api.post('/cards/generate', {
+          word: wordC.trim().toLowerCase()
+        })
+      }
       setSentences(response.data.sentences)
-    } catch {
+    } catch (err) {
+      console.log('Ошибка', err)
     } finally {
       setLoading(false)
     }

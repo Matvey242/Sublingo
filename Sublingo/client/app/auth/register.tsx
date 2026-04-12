@@ -7,9 +7,6 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
   Keyboard,
   Animated
 } from 'react-native'
@@ -69,7 +66,7 @@ export default function Register() {
   useEffect(() => {
     const checkToken = async () => {
       const token = await AsyncStorage.getItem('accessToken')
-      if (token) router.replace('/main')
+      if (token) router.replace('/(tabs)/main')
     }
     checkToken()
   }, [])
@@ -111,7 +108,7 @@ export default function Register() {
         result.payload.refreshToken
       )
 
-      router.replace('/main')
+      router.replace('/(tabs)/main')
     } else {
       showAlert('Ошибка', result.payload as string)
     }

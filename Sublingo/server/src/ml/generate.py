@@ -1,29 +1,20 @@
-import sys
-import os
+from fastapi import FastAPI
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-model_path = os.path.abspath(os.path.join(BASE_DIR, "../ai-model/my_model"))
+app = FastAPI()
 
 tokenizer = T5Tokenizer.from_pretrained("google/flan-t5-small")
-model = T5ForConditionalGeneration.from_pretrained(model_path, local_files_only=True)
+model = T5ForConditionalGeneration.from_pretrained("./my_model")
 
-word = sys.argv[1]
+@app.post("/generate")
+def generate(data: dict):
+    word = data["word"]
 
-input_text = f"Generate 4 natural, non repeating sentences using the word '{word}'"
+    input_text = f"Generate 4 sentences using the word '{word}'"
 
-inputs = tokenizer(input_text, return_tensors="pt")
+    inputs = tokenizer(input_text, return_tensors="pt")
+    outputs = model.generate(**inputs, max_length=50)
 
-outputs = model.generate(
-    **inputs,
-    max_length=50,
-    do_sample=True,
-    top_k=50,
-    top_p=0.95
-)
+    text = tokenizer.decode(outputs[0], skip_special_tokens=True)
 
-result = tokenizer.decode(outputs[0], skip_special_tokens=True)
-
-result = result.split('[')[0].strip()
-
-print(result)
+    return {"text": text}

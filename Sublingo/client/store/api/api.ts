@@ -3,7 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { SERVER_URL } from '../config'
 
 export const api = axios.create({
-  baseURL: SERVER_URL
+  baseURL: SERVER_URL,
+  timeout: 15000
 })
 
 
