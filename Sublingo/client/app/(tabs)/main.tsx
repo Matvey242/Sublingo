@@ -96,12 +96,12 @@ export default function Main() {
       setSentences([])
       let response
       try {
-        response = await api.post('/cards/generate', {
+        response = await api.post('https://spider94-text-generator.hf.space/cards/generate', {
           word: wordC.trim().toLowerCase()
         })
       } catch (err) {
         await new Promise(r => setTimeout(r, 3000))
-        response = await api.post('/cards/generate', {
+        response = await api.post('https://spider94-text-generator.hf.space/cards/generate', {
           word: wordC.trim().toLowerCase()
         })
       }

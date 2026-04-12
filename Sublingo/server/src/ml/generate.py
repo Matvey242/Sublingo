@@ -3,7 +3,7 @@ import os
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-model_path = os.path.abspath(os.path.join(BASE_DIR, "../ai-model/my_model"))
+model_path = os.path.abspath(os.path.join(BASE_DIR, "./ai-model/my_model"))
 
 tokenizer = T5Tokenizer.from_pretrained("google/flan-t5-small")
 model = T5ForConditionalGeneration.from_pretrained(model_path, local_files_only=True)
