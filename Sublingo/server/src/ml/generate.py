@@ -1,29 +1,36 @@
-import sys
-import os
+from fastapi import FastAPI
+from pydantic import BaseModel
 from transformers import T5ForConditionalGeneration, T5Tokenizer
+import torch
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-model_path = os.path.abspath(os.path.join(BASE_DIR, "./ai-model/my_model"))
+app = FastAPI()
 
-tokenizer = T5Tokenizer.from_pretrained("google/flan-t5-small")
-model = T5ForConditionalGeneration.from_pretrained(model_path, local_files_only=True)
+MODEL_PATH = "./my_model"
+tokenizer = T5Tokenizer.from_pretrained(MODEL_PATH)
+model = T5ForConditionalGeneration.from_pretrained(MODEL_PATH)
+model.eval()
 
-word = sys.argv[1]
+class GenerateRequest(BaseModel):
+    word: str
 
-input_text = f"Generate 4 natural, non repeating sentences using the word '{word}'"
+@app.get("/health")
+def health():
+    return { "status": "ok" }
 
-inputs = tokenizer(input_text, return_tensors="pt")
+@app.post("/generate")
+def generate(req: GenerateRequest):
+    word = req.word.strip().lower()
+    input_text = f"Generate 4 sentences using the word '{word}'"
 
-outputs = model.generate(
-    **inputs,
-    max_length=50,
-    do_sample=True,
-    top_k=50,
-    top_p=0.95
-)
+    inputs = tokenizer(input_text, return_tensors="pt", truncation=True)
 
-result = tokenizer.decode(outputs[0], skip_special_tokens=True)
+    with torch.no_grad():
+        outputs = model.generate(
+            **inputs,
+            max_new_tokens=128,
+            num_return_sequences=4,
+            num_beams=4,
+        )
 
-result = result.split('[')[0].strip()
-
-print(result)
+    sentences = [tokenizer.decode(o, skip_special_tokens=True) for o in outputs]
+    return { "sentences": sentences }

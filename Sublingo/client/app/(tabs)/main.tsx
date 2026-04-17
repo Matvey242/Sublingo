@@ -63,10 +63,6 @@ export default function Main() {
   }
 
   useEffect(() => {
-    fetch(SERVER_URL).catch(() => { })
-  }, [])
-
-  useEffect(() => {
     const checkAuth = async () => {
       const token = await AsyncStorage.getItem('accessToken')
       if (!token) router.replace('/auth/login')
@@ -94,18 +90,13 @@ export default function Main() {
     try {
       setLoading(true)
       setSentences([])
-      let response
-      try {
-        response = await api.post('https://spider94-text-generator.hf.space/cards/generate', {
+      const response = await axios.post(
+        'https://spider94-text-generator.hf.space/generate',
+        {
           word: wordC.trim().toLowerCase()
-        })
-      } catch (err) {
-        await new Promise(r => setTimeout(r, 3000))
-        response = await api.post('https://spider94-text-generator.hf.space/cards/generate', {
-          word: wordC.trim().toLowerCase()
-        })
-      }
-      setSentences(response.data.sentences)
+        }
+      )
+      setSentences(response.data.sentences || [])
     } catch (err) {
       console.log('Ошибка', err)
     } finally {

@@ -1,4 +1,3 @@
-import axios from 'axios'
 import { SERVER_URL } from '../../config'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { api } from '../../api/api'
