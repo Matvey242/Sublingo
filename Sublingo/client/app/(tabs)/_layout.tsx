@@ -23,9 +23,9 @@ export default function Layout() {
         <Tabs.Screen
           name='main'
           options={{
-            title: 'Фильмы',
+            title: 'Генерация',
             tabBarIcon: ({ size, color }) => (
-              <Ionicons name='film-outline' size={size} color={color} />
+              <Ionicons name='bulb-outline' size={size} color={color} />
             )
           }}
         />
